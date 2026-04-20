@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy — OnTheCalls</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #1a1a18;
+      --text-secondary: #4d4d4b;
+      --text-tertiary: #787876;
+      --border: #ddddd9;
+      --green: #0F6E56;
+      --green-soft: #e1f5ee;
+      --green-dark: #0a4f3d;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 600px; margin: 0 auto; padding: 0 20px 64px; }
+    .nav {
+      display: flex; align-items: center;
+      justify-content: space-between; padding: 20px 0 40px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-img { height: 40px; width: auto; display: block; }
+    .back-link {
+      font-size: 13px; color: var(--green);
+      text-decoration: none; font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-size: 28px; font-weight: 800;
+      letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .last-updated {
+      font-size: 12px; color: var(--text-tertiary);
+      margin-bottom: 36px;
+    }
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 24px;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-size: 15px; font-weight: 700;
+      color: var(--text); margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .section p {
+      font-size: 14px; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 8px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 6px;
+      margin-top: 6px;
+    }
+    .section ul li {
+      font-size: 14px; color: var(--text-secondary);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .section ul li::before {
+      content: "·"; color: var(--green);
+      font-weight: 700; flex-shrink: 0;
+    }
+    .contact-box {
+      background: var(--green-soft); border-radius: var(--radius-md);
+      padding: 16px 18px; margin-top: 8px;
+    }
+    .contact-box p {
+      font-size: 14px; color: var(--green-dark);
+      margin: 0; line-height: 1.6;
+    }
+    .contact-box a { color: var(--green); font-weight: 600; }
+    .footer {
+      font-size: 12px; color: var(--text-tertiary);
+      text-align: center; margin-top: 32px;
+    }
+    .footer a { color: var(--text-tertiary); text-decoration: none; }
+    .footer a:hover { color: var(--green); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="nav">
+    <div class="logo-wrap">
+      <img class="logo-img" src="logo.png" alt="OnTheCalls" />
+    </div>
+    <a class="back-link" href="index.html">← Back to home</a>
+  </div>
+
+  <h1>Privacy Policy</h1>
+  <p class="last-updated">Last updated: April 2026</p>
+
+  <div class="section">
+    <h2>Who we are</h2>
+    <p>OnTheCalls is a UK-based service built for tradespeople. We help sole traders and small trade businesses handle missed calls and enquiries automatically.</p>
+    <p>For any privacy questions, contact us at: <strong>hello@onthecalls.co.uk</strong></p>
+  </div>
+
+  <div class="section">
+    <h2>What we collect</h2>
+    <p>When you join our waiting list, we collect:</p>
+    <ul>
+      <li>Your email address</li>
+      <li>The date and time you signed up</li>
+    </ul>
+    <p>We do not collect your name, phone number, payment details or any other personal information at this stage.</p>
+  </div>
+
+  <div class="section">
+    <h2>Why we collect it</h2>
+    <p>We collect your email address for one reason only — to contact you about early access to OnTheCalls before we launch publicly, and to let you know when we are ready to onboard you.</p>
+    <p>We will not use your email for unrelated marketing or third-party promotions.</p>
+  </div>
+
+  <div class="section">
+    <h2>What we don't do</h2>
+    <ul>
+      <li>We do not sell your data to anyone</li>
+      <li>We do not share your data with third parties for marketing</li>
+      <li>We do not send spam</li>
+      <li>We do not use your data for automated decision-making</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>How we store it</h2>
+    <p>Your email address is stored securely via Formspree, our form processing service. Formspree is GDPR compliant. You can read their privacy policy at formspree.io/legal/privacy-policy.</p>
+  </div>
+
+  <div class="section">
+    <h2>Your rights</h2>
+    <p>Under UK GDPR you have the right to:</p>
+    <ul>
+      <li>Access the data we hold about you</li>
+      <li>Request deletion of your data at any time</li>
+      <li>Withdraw consent at any time</li>
+      <li>Lodge a complaint with the ICO at ico.org.uk</li>
+    </ul>
+    <div class="contact-box">
+      <p>To request removal from our waiting list or ask any privacy question, email us at <a href="mailto:hello@onthecalls.co.uk">hello@onthecalls.co.uk</a> and we will action it within 48 hours.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Cookies</h2>
+    <p>This website does not use tracking cookies or analytics at this stage. No third-party tracking scripts are loaded.</p>
+  </div>
+
+  <div class="footer">
+    OnTheCalls · onthecalls.co.uk ·
+    <a href="index.html">Back to home</a>
+  </div>
+
+</div>
+</body>
+</html>

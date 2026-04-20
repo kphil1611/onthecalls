@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnTheCalls — Never lose a job to a missed call</title>
+  <meta name="description" content="OnTheCalls replies to your customers, follows up your quotes, and helps you get paid — even while you're on-site. Built for UK tradespeople.">
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --muted: #f0f2f0;
+      --text: #1a1a18;
+      --text-secondary: #4d4d4b;
+      --text-tertiary: #787876;
+      --border: #ddddd9;
+      --green: #0F6E56;
+      --green-mid: #1D9E75;
+      --green-soft: #e1f5ee;
+      --green-dark: #0a4f3d;
+      --danger: #c94f2a;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { max-width: 600px; margin: 0 auto; padding: 0 20px 64px; }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 40px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-img { height: 40px; width: auto; display: block; }
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+    .nav-badge {
+      font-size: 11px; font-weight: 600; padding: 5px 12px;
+      border-radius: 999px; background: var(--green-soft);
+      color: var(--green-dark); letter-spacing: 0.02em;
+    }
+
+    /* HERO */
+    .eyebrow {
+      font-size: 12px; font-weight: 700; color: var(--green);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .headline {
+      font-size: clamp(34px, 7vw, 52px);
+      font-weight: 800; line-height: 1.06;
+      letter-spacing: -0.04em; margin-bottom: 20px; color: var(--text);
+    }
+    .headline em { color: var(--green); font-style: normal; }
+    .subhead {
+      font-size: 17px; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 10px;
+    }
+    .brand-line {
+      display: inline-block; font-size: 15px; font-weight: 700;
+      color: var(--green); background: var(--green-soft);
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      margin-bottom: 28px; line-height: 1.4;
+    }
+
+    /* PUNCH LINE */
+    .punch {
+      font-size: 16px; font-weight: 700; color: var(--text);
+      margin-bottom: 18px; line-height: 1.5;
+    }
+
+    /* SIGNUP */
+    .signup-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .signup-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .signup-row input {
+      flex: 1; height: 44px; font-size: 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 0 14px; background: var(--muted); color: var(--text);
+      outline: none; font-family: inherit; min-width: 0;
+    }
+    .signup-row input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(15,110,86,0.12);
+    }
+    .cta-btn {
+      height: 44px; padding: 0 20px;
+      border-radius: var(--radius-md);
+      background: var(--green); color: #fff;
+      font-size: 14px; font-weight: 700;
+      border: none; cursor: pointer; white-space: nowrap;
+      font-family: inherit; letter-spacing: -0.01em;
+      transition: background .15s;
+    }
+    .cta-btn:hover { background: var(--green-dark); }
+    .signup-note { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
+    .success-msg {
+      display: none; font-size: 14px; font-weight: 600;
+      color: var(--green-dark); background: var(--green-soft);
+      border-radius: var(--radius-md); padding: 12px 16px; margin-top: 4px;
+    }
+
+    /* SOCIAL PROOF */
+    .social-proof {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 48px;
+    }
+    .avatars { display: flex; }
+    .av {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: #fff;
+      margin-left: -7px;
+    }
+    .av:first-child { margin-left: 0; }
+    .av1{background:#0F6E56}.av2{background:#534AB7}
+    .av3{background:#C94F2A}.av4{background:#185FA5}
+    .proof-text { font-size: 13px; color: var(--text-secondary); }
+    .proof-text strong { color: var(--text); }
+
+    /* DIVIDERS & LABELS */
+    .divider { height: 1px; background: var(--border); margin: 40px 0; }
+    .section-label {
+      font-size: 11px; font-weight: 700; color: var(--text-tertiary);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
+    }
+
+    /* PAIN SECTION */
+    .pain-intro {
+      font-size: 18px; font-weight: 700; color: var(--text);
+      line-height: 1.5; margin-bottom: 18px;
+    }
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .pain-list li {
+      display: flex; align-items: flex-start; gap: 11px;
+      font-size: 15px; color: var(--text-secondary); line-height: 1.6;
+    }
+    .pain-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--danger); margin-top: 8px; flex-shrink: 0;
+    }
+    .pain-close {
+      font-size: 16px; font-weight: 700; color: var(--text);
+      margin-top: 20px; line-height: 1.5;
+    }
+    .pain-close em { color: var(--green); font-style: normal; }
+
+    /* REAL EXAMPLES */
+    .examples { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+    .example {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px;
+    }
+    .ex-arrow {
+      font-size: 14px; color: var(--green); font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .ex-text { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    .ex-text strong { color: var(--text); font-weight: 600; }
+    .examples-close {
+      font-size: 15px; font-weight: 600; color: var(--text-tertiary);
+      margin-top: 14px; font-style: italic;
+    }
+
+    /* REFRAME */
+    .reframe-box {
+      background: var(--text); border-radius: var(--radius-lg);
+      padding: 28px 24px; margin: 40px 0;
+    }
+    .reframe-text {
+      font-size: 20px; font-weight: 800; color: #fff;
+      line-height: 1.35; letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .reframe-text em { color: #6ee7b7; font-style: normal; }
+    .reframe-sub { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* OUTCOMES */
+    .outcomes { display: flex; flex-direction: column; gap: 9px; margin-bottom: 8px; }
+    .outcome { display: flex; align-items: flex-start; gap: 11px; }
+    .outcome-tick {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green-soft); color: var(--green);
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .outcome-text { font-size: 15px; color: var(--text-secondary); line-height: 1.55; }
+    .outcome-text strong { color: var(--text); font-weight: 600; }
+    .outcomes-close {
+      font-size: 14px; color: var(--text-tertiary);
+      margin-top: 14px; font-style: italic;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { display: flex; flex-direction: column; gap: 8px; }
+    .testimonial {
+      background: var(--card); border-left: 3px solid var(--green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 14px 16px;
+    }
+    .t-text {
+      font-size: 15px; color: var(--text); line-height: 1.6;
+      font-style: italic; margin-bottom: 6px;
+    }
+    .t-attr { font-size: 12px; color: var(--text-tertiary); }
+
+    /* PRICING */
+    .pricing-wrap { margin: 32px 0; }
+    .pricing-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 18px;
+      font-size: 13px; color: var(--text-tertiary);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .price-num { font-size: 16px; font-weight: 800; color: var(--green); }
+    .price-was {
+      text-decoration: line-through; color: var(--text-tertiary); font-size: 12px;
+    }
+
+    /* BOTTOM CTA */
+    .bottom-cta {
+      background: var(--green); border-radius: var(--radius-lg);
+      padding: 28px 24px; text-align: center;
+    }
+    .bottom-cta-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin-bottom: 8px; letter-spacing: -0.03em; line-height: 1.25;
+    }
+    .bottom-cta-s {
+      font-size: 14px; color: rgba(255,255,255,0.7);
+      margin-bottom: 20px; line-height: 1.65;
+    }
+    .bottom-cta input {
+      width: 100%; height: 44px; font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-md); padding: 0 14px;
+      background: rgba(255,255,255,0.12); color: #fff;
+      outline: none; margin-bottom: 8px; font-family: inherit;
+    }
+    .bottom-cta input::placeholder { color: rgba(255,255,255,0.45); }
+    .bottom-cta input:focus {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.18);
+    }
+    .bottom-cta-btn {
+      width: 100%; height: 44px; border-radius: var(--radius-md);
+      background: #fff; color: var(--green);
+      font-size: 15px; font-weight: 800; border: none;
+      cursor: pointer; font-family: inherit;
+      letter-spacing: -0.02em; transition: opacity .15s;
+    }
+    .bottom-cta-btn:hover { opacity: 0.92; }
+    .bottom-success {
+      display: none; margin-top: 10px; font-size: 14px;
+      font-weight: 600; color: #fff;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-md); padding: 12px;
+    }
+
+    /* FOOTER */
+    .footer {
+      font-size: 12px; color: var(--text-tertiary);
+      text-align: center; margin-top: 28px; line-height: 1.8;
+    }
+    .footer a { color: var(--text-tertiary); text-decoration: none; }
+    .footer a:hover { color: var(--green); }
+
+    /* MOBILE */
+    @media (max-width: 480px) {
+      .signup-row { flex-direction: column; }
+      .cta-btn { width: 100%; height: 44px; }
+      .reframe-text { font-size: 18px; }
+      .bottom-cta { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="logo-wrap">
+      <!-- Replace logo.png with your actual uploaded logo filename in Carrd -->
+      <img class="logo-img" src="logo.png" alt="OnTheCalls" />
+    </div>
+    <div class="nav-badge">Early access</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="eyebrow">For UK tradespeople</div>
+  <h1 class="headline">Stop losing work because you<br>couldn't <em>answer</em></h1>
+  <p class="subhead">While you're on-site, OnTheCalls replies to your customers instantly — so every missed call becomes a job you keep, not a job you lose.</p>
+  <div class="brand-line">You stay on the tools. We stay on the calls.</div>
+
+  <p class="punch">Every missed call is a job you never even knew you lost.</p>
+
+  <div class="signup-box">
+    <div class="signup-row" id="hero-row">
+      <input type="email" id="hero-email" placeholder="Your email address" autocomplete="email" />
+      <button class="cta-btn" onclick="handleSignup('hero-email','hero-success','hero-row','hero-note')">
+        Join the waiting list
+      </button>
+    </div>
+    <div class="signup-note" id="hero-note">
+      Free to join. No card. Early access price locked in for life.
+    </div>
+    <div class="success-msg" id="hero-success">
+      You're on the list. We'll be in touch before launch.
+    </div>
+  </div>
+
+  <div class="social-proof">
+    <div class="proof-text">&#128274; Early access — limited spots before we roll this out properly</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PAIN -->
+  <div class="section-label">Sound familiar?</div>
+  <p class="pain-intro">You didn't start your trade to sit on your phone all evening.</p>
+  <ul class="pain-list">
+    <li><div class="pain-dot"></div>You miss a call while you're working — they ring someone else</li>
+    <li><div class="pain-dot"></div>Messages stack up while you're on-site</li>
+    <li><div class="pain-dot"></div>A quote slips your mind — the customer moves on</li>
+    <li><div class="pain-dot"></div>You're chasing things at 9pm when you should be done</li>
+    <li><div class="pain-dot"></div>An invoice sits unpaid because nobody followed up</li>
+  </ul>
+  <p class="pain-close" style="margin-top:20px">OnTheCalls takes that off your plate.<br><em>You stay on the tools. We stay on the calls.</em></p>
+
+  <div class="divider"></div>
+
+  <!-- REAL EXAMPLES -->
+  <div class="section-label">What actually happens</div>
+  <div class="examples">
+    <div class="example">
+      <div class="ex-arrow">→</div>
+      <div class="ex-text"><strong>A customer messages</strong> — we reply in seconds, capture the job details, keep them warm</div>
+    </div>
+    <div class="example">
+      <div class="ex-arrow">→</div>
+      <div class="ex-text"><strong>You finish a job</strong> — we've already collected what's needed for the next steps</div>
+    </div>
+    <div class="example">
+      <div class="ex-arrow">→</div>
+      <div class="ex-text"><strong>A quote goes out</strong> — we follow it up the next day so it doesn't go cold</div>
+    </div>
+    <div class="example">
+      <div class="ex-arrow">→</div>
+      <div class="ex-text"><strong>A customer goes quiet</strong> — we send a polite nudge so you don't have to</div>
+    </div>
+    <div class="example">
+      <div class="ex-arrow">→</div>
+      <div class="ex-text"><strong>An invoice isn't paid</strong> — we remind them, professionally, without the awkward call</div>
+    </div>
+  </div>
+  <p class="examples-close">You don't have to think about any of it.</p>
+
+  <!-- REFRAME -->
+  <div class="reframe-box">
+    <div class="reframe-text">Your competitor didn't win because they're better.<br>They just <em>replied first</em>.</div>
+    <div class="reframe-sub">Speed of response wins more jobs than skill. OnTheCalls makes sure you're always first back.</div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="section-label">What you get</div>
+  <div class="outcomes">
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Enquiries answered</strong> — instantly, in your name, 24/7</div></div>
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Job details collected</strong> — every caller's name, number and need, logged automatically</div></div>
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Quotes followed up</strong> — so nothing goes cold and no job slips away</div></div>
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Bookings confirmed</strong> — customers get a clear next step, not silence</div></div>
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Payments chased</strong> — polite, professional reminders so you get paid faster</div></div>
+    <div class="outcome"><div class="outcome-tick">✓</div><div class="outcome-text"><strong>Reviews requested</strong> — automatically after each job, building your reputation</div></div>
+  </div>
+  <p class="outcomes-close">Quietly. Consistently. Every single day.</p>
+
+  <div class="divider"></div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="section-label">Early feedback</div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="t-text">"If this saves me one missed job a week, it has paid for itself."</div>
+      <div class="t-attr">Plumber, (early testing)</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-text">"Most of the work I lose is from missed calls. Never had a fix for it."</div>
+      <div class="t-attr">Electrician, (early testing)</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-text">"I’m still replying to messages at night. Should’ve been done earlier."</div>
+      <div class="t-attr">Landscaper, (early testing)</div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-wrap">
+    <div class="pricing-pill">
+      <span>Early access:</span>
+      <span class="price-num">£49/month</span>
+      <span class="price-was">£99</span>
+      <span>· locked in before public launch</span>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--text-tertiary);margin-top:-16px;margin-bottom:32px">
+    Less than the cost of one missed job a month.
+  </p>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <div class="bottom-cta-h">Stop losing jobs to<br>an unanswered phone</div>
+    <div class="bottom-cta-s">Join the waiting list. No card needed. We'll reach out personally before we go live and lock in your founding price.</div>
+    <input type="email" id="bottom-email" placeholder="Your email address" autocomplete="email" />
+    <button class="bottom-cta-btn" onclick="handleSignup('bottom-email','bottom-success',null,null,'bottom-btn')" id="bottom-btn">
+      Get early access
+    </button>
+    <div class="bottom-success" id="bottom-success">You're on the list. We'll be in touch soon.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    OnTheCalls · Built for UK trades · onthecalls.co.uk<br>
+    <a href="privacy.html">Privacy</a> · <a href="#">Contact</a>
+  </div>
+
+</div>
+
+<script>
+  function handleSignup(inputId, successId, rowId, noteId, btnId) {
+    const input = document.getElementById(inputId);
+    const success = document.getElementById(successId);
+    const email = input.value.trim();
+
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      input.style.borderColor = '#c94f2a';
+      input.focus();
+      setTimeout(() => input.style.borderColor = '', 2000);
+      return;
+    }
+
+    if (rowId) document.getElementById(rowId).style.display = 'none';
+    else input.style.display = 'none';
+    if (noteId) document.getElementById(noteId).style.display = 'none';
+    if (btnId) document.getElementById(btnId).style.display = 'none';
+
+    success.style.display = 'block';
+
+    // ---------------------------------------------------
+    // CONNECT TO FORMSPREE:
+    // 1. Sign up free at formspree.io
+    // 2. Create a form, copy your form ID
+    // 3. Uncomment the fetch below, replace YOUR_FORM_ID
+    // ---------------------------------------------------
+    
+    fetch('https://formspree.io/f/mgoryajl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        source: inputId,
+        timestamp: new Date().toISOString()
+      })
+    });
+    
+
+    console.log('OnTheCalls signup:', { email, ts: new Date().toISOString() });
+  }
+</script>
+</body>
+</html>
